@@ -12,7 +12,34 @@ The Updater cannot install:
   Android version;
 - a build signed with other keys: moving from a development (test-keys)
   build to a release build, or back, means flashing the factory images
-  (`img.zip` of the release) with `fastboot` and wiping the data.
+  with `fastboot` and wiping the data (below).
+
+## Factory images
+
+Each release also has the build's factory images,
+`nyquistos-<version>-img.zip`. To flash them, start the device in fastboot
+mode (hold Play/Pause while powering it on, or run `adb reboot bootloader`)
+and run:
+
+    fastboot update nyquistos-<version>-img.zip
+
+It flashes the active slot: its bootloaders and firmware first, then
+Android, partly from the bootloader and partly from fastbootd (recovery),
+which it restarts into on its own. The data is kept; add `-w` to wipe it,
+as a change of keys needs.
+
+### From 24.0-20261216-RELEASE-p30
+
+That first release cannot install updates over the air, and its bootloader
+cannot run `fastboot update`. Update the bootloader first, from the new
+release's factory images:
+
+    unzip nyquistos-<version>-img.zip lk.img
+    fastboot flash lk lk.img
+    fastboot reboot bootloader
+    fastboot update nyquistos-<version>-img.zip
+
+The data is kept, and updates install over the air from then on.
 
 Report problems at
 https://github.com/NyquistOS/android_device_zaqe_p30/issues.
