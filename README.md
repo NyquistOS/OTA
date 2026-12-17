@@ -9,16 +9,16 @@ LineageOS Updater expects (see its `README.md`):
 ```json
 [
   {
-    "datetime": 1797417792,
+    "datetime": 1797473151,
     "files": [
       {
-        "filename": "nyquistos-24.0-20261216-RELEASE-p30.zip",
+        "filename": "nyquistos-24.0-20261217-RELEASE-p30.zip",
         "os_patch_level": "2026-12-01",
         "os_sdk_level": 37,
-        "ota_property_files": "payload_metadata.bin:4120:41609,payload.bin:...",
+        "ota_property_files": "payload_metadata.bin:4119:42311,payload.bin:...",
         "sha256": "...",
-        "size": 1099792659,
-        "url": "https://github.com/NyquistOS/OTA/releases/download/24.0-20261216-RELEASE-p30/nyquistos-24.0-20261216-RELEASE-p30.zip"
+        "size": 1097132502,
+        "url": "https://github.com/NyquistOS/OTA/releases/download/24.0-20261217-RELEASE-p30/nyquistos-24.0-20261217-RELEASE-p30.zip"
       }
     ],
     "type": "release",

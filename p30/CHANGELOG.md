@@ -22,6 +22,9 @@ explains. Updates install over the air from then on.
 
 ## 24.0-20261216-RELEASE-p30
 
+Withdrawn: it cannot update over the air. Install 24.0-20261217-RELEASE-p30
+instead.
+
 The first NyquistOS release for the ZAQE P30, on the Android Common Kernel
 (Linux 6.18) with LineageOS 24.0 (Android 17) and the December 2026
 security patch level (2026-12-01).

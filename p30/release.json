@@ -14,21 +14,5 @@
     ],
     "type": "release",
     "version": "24.0"
-  },
-  {
-    "datetime": 1797452889,
-    "files": [
-      {
-        "filename": "nyquistos-24.0-20261216-RELEASE-p30.zip",
-        "os_patch_level": "2026-12-01",
-        "os_sdk_level": 37,
-        "ota_property_files": "payload_metadata.bin:4119:41640,payload.bin:4119:1094394617,payload_properties.txt:1094398794:155,apex_info.pb:1933:1450,care_map.pb:3430:642,metadata:69:671,metadata.pb:808:1077",
-        "sha256": "647eabf212928189b8ed56511dea66461497b1f2852f3260690385009abe683b",
-        "size": 1094401877,
-        "url": "https://github.com/NyquistOS/OTA/releases/download/24.0-20261216-RELEASE-p30/nyquistos-24.0-20261216-RELEASE-p30.zip"
-      }
-    ],
-    "type": "release",
-    "version": "24.0"
   }
 ]
