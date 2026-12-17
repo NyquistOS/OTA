@@ -32,7 +32,8 @@ The Updater fetches
 (set in each device's `UpdaterResP30`-style overlay) and offers the builds
 newer than the running one. The OTA packages are assets of this
 repository's GitHub releases, one release per build, tagged with the build's
-`ro.lineage.version`.
+`ro.lineage.version`, next to the build's factory images
+(`nyquistos-<version>-img.zip`, for `fastboot update`).
 
 Each `<device>/` also has a `CHANGELOG.md` (the Updater's changelog link)
 and a `README.md` (the page the Updater links to when it cannot install an
@@ -47,7 +48,8 @@ a release directory). Then, from a clone of this repository:
     tools/publish.py <release directory> <notes file>
 
 It checks that the build verified and is a release build for a device this
-repository serves, uploads the OTA package as a GitHub release, checks that
+repository serves, uploads the OTA package and the factory images as a GitHub
+release, checks that
 the asset is served with range requests (the Updater reads the payload
 metadata that way), and only then adds the build to `<device>/<type>.json`
 and its notes to `<device>/CHANGELOG.md`, commits and pushes. A build that

@@ -5,7 +5,7 @@
 
     tools/publish.py <release directory> <notes file>
 
-The release directory is what nyquist-sign.sh leaves: ota.zip,
+The release directory is what nyquist-sign.sh leaves: ota.zip, img.zip,
 signed-target_files.zip and verify.txt. The notes file is Markdown, the
 build's entry in <device>/CHANGELOG.md and its GitHub release notes.
 
@@ -13,7 +13,8 @@ Steps, stopping at the first failure:
  1. Check the build: verify.txt passed, a RELEASE build, an A/B package for a
     device that has a directory here, newer than every build listed.
  2. Create the GitHub release <ro.lineage.version> with the package as
-    nyquistos-<ro.lineage.version>.zip.
+    nyquistos-<ro.lineage.version>.zip and the factory images (fastboot
+    update) as nyquistos-<ro.lineage.version>-img.zip.
  3. Fetch the payload metadata through the asset URL with a range request,
     as the Updater does, and compare it with the package.
  4. Add the build to <device>/release.json and its notes to
@@ -55,6 +56,7 @@ def main():
         die(__doc__.strip().splitlines()[2].strip())
     rel, notes_path = sys.argv[1:]
     ota = os.path.join(rel, "ota.zip")
+    img = os.path.join(rel, "img.zip")
     tf_path = os.path.join(rel, "signed-target_files.zip")
     notes = open(notes_path).read().strip()
     if not notes:
@@ -106,21 +108,30 @@ def main():
     fsize = os.path.getsize(ota)
     filename = f"nyquistos-{version}.zip"
     print(f"{filename}: {fsize} bytes, sha256 {sha256}")
+    with zipfile.ZipFile(img) as z:
+        if "fastboot-info.txt" not in z.namelist():
+            die("img.zip has no fastboot-info.txt")
+    img_filename = f"nyquistos-{version}-img.zip"
+    img_size = os.path.getsize(img)
 
     # 2. The release.
     with tempfile.TemporaryDirectory(dir=rel) as tmp:
         asset = os.path.join(tmp, filename)
         os.link(ota, asset)
+        img_asset = os.path.join(tmp, img_filename)
+        os.link(img, img_asset)
         notes_file = os.path.join(tmp, "notes.md")
         with open(notes_file, "w") as f:
             f.write(notes + "\n")
-        run("gh", "release", "create", version, asset, "--repo", REPO,
+        run("gh", "release", "create", version, asset, img_asset, "--repo", REPO,
             "--title", f"{version}", "--notes-file", notes_file)
     assets = json.loads(run("gh", "release", "view", version, "--repo", REPO,
                             "--json", "assets", capture_output=True).stdout)["assets"]
     asset = next((a for a in assets if a["name"] == filename), None)
     if asset is None or asset["size"] != fsize:
         die(f"the release {version} does not hold {filename} of {fsize} bytes")
+    if not any(a["name"] == img_filename and a["size"] == img_size for a in assets):
+        die(f"the release {version} does not hold {img_filename} of {img_size} bytes")
     url = asset["url"]
     if url != f"https://github.com/{REPO}/releases/download/{version}/{filename}":
         die(f"unexpected asset URL {url}")
